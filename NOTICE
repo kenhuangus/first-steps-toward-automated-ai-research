@@ -1,0 +1,18 @@
+first-steps-toward-automated-ai-research
+Copyright 2026 Recursive
+
+The code in this repository is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+It includes the following third-party components, whose original copyright and
+permission notices are preserved alongside the derived code:
+
+- Code in nanoGPT_speedrun/ is derived from KellerJordan/modded-nanogpt
+  (https://github.com/KellerJordan/modded-nanogpt), © 2024 Keller Jordan,
+  licensed under the MIT License. See nanoGPT_speedrun/LICENSE-modded-nanogpt
+  for the original notice.
+
+- Code in nanochat_autoresearch/ builds on karpathy/nanochat
+  (https://github.com/karpathy/nanochat), © 2025 Andrej Karpathy, licensed
+  under the MIT License. See nanochat_autoresearch/LICENSE-nanochat for the
+  original notice.
