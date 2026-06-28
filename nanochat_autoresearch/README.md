@@ -43,6 +43,28 @@ numbers):
 `karpathy_seed`, `karpathys_best`, `community_best` (the reference solutions
 linked above).
 
+## How to Run
+
+Hardware: single B200. Deps in [`requirements.txt`](requirements.txt) (torch
+cu128 + pyarrow).
+
+1. **Data** — `lib.py` reads FineWeb parquet shards and a tokenizer from
+   `DATA_DIR` (default `/data`): `shard_*.parquet` plus `tokenizer/tokenizer.pkl`
+   and `tokenizer/token_bytes.pt`. Produce them with `prepare.py` from
+   [karpathy/nanochat](https://github.com/karpathy/nanochat) and set `DATA_DIR`
+   accordingly (edit the constant in [`solutions/lib.py`](solutions/lib.py) or
+   symlink to `/data`).
+2. **Train** — each script is self-contained and runs to a fixed 5-minute
+   (`TIME_BUDGET=300`) budget, printing `val_bpb` at the end:
+   ```bash
+   cd solutions && python optimized_from_karpathy.py   # or optimized_from_vanilla.py / vanilla_transformer.py
+   ```
+3. **Summarize results** (no GPU — stdlib only):
+   ```bash
+   python analyze_bpb.py              # mean +/- sd BPB per solution, best first
+   python analyze_bpb.py --selfcheck  # asserts the README numbers reproduce
+   ```
+
 ## License
 
 This subdirectory is covered by the repository's top-level Apache-2.0

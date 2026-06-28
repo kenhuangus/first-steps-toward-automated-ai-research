@@ -1,0 +1,6 @@
+# The .py kernels are scored on B200 by NVIDIA's SOL-ExecBench harness
+# (https://github.com/NVIDIA/SOL-ExecBench). They expose a `run(...)` entry the
+# harness calls; many drive cuBLASLt / NVRTC directly via ctypes (no extra deps).
+# The .cu kernels are compiled by the harness's CUDA toolchain.
+torch       # CUDA 12.8 build (see PyTorch cu128 index)
+triton

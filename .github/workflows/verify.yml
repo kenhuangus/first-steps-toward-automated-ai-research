@@ -1,0 +1,23 @@
+name: verify
+
+# Guards the claims that are checkable without a GPU: the nanoGPT-speedrun
+# statistics (recomputed from the shipped run logs) and the nanochat BPB table
+# (recomputed from results/val_bpb.csv). All three scripts are stdlib-only.
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: nanoGPT-speedrun statistics
+        run: |
+          python3 nanoGPT_speedrun/from_best/analyze_sweep.py
+          python3 nanoGPT_speedrun/from_unoptimized/analyze_sweep.py
+      - name: nanochat BPB table + selfcheck
+        run: python3 nanochat_autoresearch/analyze_bpb.py --selfcheck

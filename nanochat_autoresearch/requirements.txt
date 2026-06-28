@@ -1,0 +1,7 @@
+# Runtime deps for the training scripts (single B200, Modal). torch is the
+# CUDA 12.8 wheel; install from the PyTorch cu128 index.
+#   pip install --index-url https://download.pytorch.org/whl/cu128 torch
+torch
+pyarrow      # lib.py reads the FineWeb parquet shards
+
+# analyze_bpb.py (the val_bpb.csv summary) is stdlib-only.

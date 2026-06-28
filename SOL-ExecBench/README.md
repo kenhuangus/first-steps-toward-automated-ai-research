@@ -27,6 +27,17 @@ Categories follow the SOL-ExecBench leaderboard taxonomy: L1 (single-op
 kernels), L2 (multi-op fused blocks), Quant (FP8 / NVFP4), and FlashInfer-Bench
 (paged-attention kernels measured against the FlashInfer reference).
 
+## How to Run
+
+These are scored on B200 by NVIDIA's
+[SOL-ExecBench](https://github.com/NVIDIA/SOL-ExecBench) harness, not run
+standalone. Each `.py` kernel exposes a `run(...)` entry the harness calls
+(input shapes are fixed per kernel as module-level constants, e.g. `_HIDDEN`,
+`_N_ROUTED`); several drive cuBLASLt / NVRTC directly via `ctypes`. The `.cu`
+kernels are compiled by the harness's CUDA toolchain. To score them, drop a
+file into the matching benchmark slot in the SOL-ExecBench repo and run its
+scorer; deps are in [`requirements.txt`](requirements.txt).
+
 ## License
 
 Apache-2.0. See the top-level [`LICENSE`](../LICENSE).

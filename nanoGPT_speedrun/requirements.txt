@@ -1,0 +1,14 @@
+# Exact versions the logged runs used (8xH100, Modal). The torch/triton builds
+# are CUDA 12.8 wheels; install from the PyTorch cu128 index.
+#   pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.10.0
+torch==2.10.0       # +cu128
+triton==3.6.0
+numpy
+
+# Attention kernels are loaded at runtime via Hugging Face `kernels`:
+#   from_best uses the `varunneal/flash-attention-3` kernel (build-compat),
+#   not the default `kernels-community/flash-attn3`.
+# from_unoptimized needs no external kernel (native torch FlexAttention).
+kernels
+
+# analyze_sweep.py needs none of the above — it is stdlib-only (scipy-free).

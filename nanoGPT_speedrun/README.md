@@ -118,6 +118,29 @@ pending access to PrimeIntellect compute.
 `from_best` uses the `varunneal/flash-attention-3` kernel rather than the default
 `kernels-community/flash-attn3`, for compatibility with this build.
 
+## How to Run
+
+Hardware: 8× H100 80GB. Versions are pinned in [`requirements.txt`](requirements.txt)
+(PyTorch 2.10.0+cu128, Triton 3.6.0); install torch from the cu128 index.
+
+1. **Data** — both scripts read FineWeb `.bin` shards from
+   `$DATA_PATH/data/fineweb10B/` (default `DATA_PATH=.`). Generate them with the
+   upstream prep from
+   [KellerJordan/modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt)
+   (`python data/cached_fineweb10B.py`), then point `DATA_PATH` at its parent.
+2. **Train** (single 8-GPU node):
+   ```bash
+   # from_best
+   DATA_PATH=/path/to/data torchrun --standalone --nproc_per_node=8 from_best/train_gpt.py
+   # from_unoptimized
+   DATA_PATH=/path/to/data torchrun --standalone --nproc_per_node=8 from_unoptimized/train.py
+   ```
+   `from_best` loads the `varunneal/flash-attention-3` kernel at runtime via
+   Hugging Face `kernels`; `from_unoptimized` needs no external kernel.
+   Set `DISABLE_FP8=1` to fall back off FP8 paths.
+3. **Verify the statistics** (no GPU needed — stdlib only): see
+   [Reproducing the Statistics](#reproducing-the-statistics) above.
+
 ## License
 
 This subdirectory is covered by the repository's top-level Apache-2.0
